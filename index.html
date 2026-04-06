@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Sameksha ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  text-align: center;
+  background: linear-gradient(135deg, #ff5f6d, #ffc371);
+  overflow: hidden;
+  color: white;
+}
+
+/* BIG TEXT */
+h1 { font-size: 50px; }
+h2 { font-size: 40px; }
+h3 { font-size: 30px; }
+p { font-size: 28px; }
+
+.container {
+  margin-top: 100px;
+}
+
+/* BIG BUTTONS */
+button {
+  padding: 18px 35px;
+  font-size: 22px;
+  margin: 15px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+/* YES / NO */
+#yes {
+  background: #ff1744;
+  color: white;
+}
+
+#no {
+  position: absolute;
+  background: #333;
+  color: white;
+}
+
+/* FLOATING HEARTS BIG */
+.heart {
+  position: absolute;
+  font-size: 30px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% {transform: translateY(0);}
+  100% {transform: translateY(-900px);}
+}
+
+/* FADE + POP ANIMATION */
+.fade {
+  animation: fade 1s ease-in-out;
+}
+
+@keyframes fade {
+  from {opacity: 0; transform: scale(0.9);}
+  to {opacity: 1; transform: scale(1);}
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container fade">
+  <h1>✨ HEY SAMEKSHA ❤️</h1>
+  <h2>IS THIS YOU? 😏</h2>
+  <button onclick="start()">YES 😌</button>
+</div>
+
+<script>
+
+function start() {
+  document.body.innerHTML = `
+  <div class="container fade">
+    <h1>😏 PROVE IT…</h1>
+    <h2>TELL ME YOUR DOB</h2>
+    <button onclick="wrong()">12 JAN</button>
+    <button onclick="wrong()">5 MARCH</button>
+    <button onclick="correct()">25 OCTOBER 🎯</button>
+    <button onclick="wrong()">8 JULY</button>
+    <button onclick="wrong()">1 DEC</button>
+  </div>`;
+}
+
+function wrong() {
+  alert("😏 NOT SO EASY...");
+}
+
+function correct() {
+  nextQ();
+}
+
+let questions = [
+"💭 DO YOU MISS ME A LITTLE?",
+"😏 AM I IMPORTANT TO YOU?",
+"😊 DO I MAKE YOU SMILE?",
+"❤️ DO YOU LOVE ME?"
+];
+
+let i = 0;
+
+function nextQ() {
+  if (i < questions.length) {
+    document.body.innerHTML = `
+    <div class="container fade">
+      <h1>${questions[i]}</h1>
+      <button id="yes" onclick="next()">YES ❤️</button>
+      <button id="no" onmouseover="moveNo()">NO 💔</button>
+    </div>`;
+    i++;
+  } else {
+    finalPage();
+  }
+}
+
+function moveNo() {
+  let btn = document.getElementById("no");
+  let x = Math.random() * (window.innerWidth - 120);
+  let y = Math.random() * (window.innerHeight - 120);
+  btn.style.left = x + "px";
+  btn.style.top = y + "px";
+}
+
+function next() {
+  nextQ();
+}
+
+function finalPage() {
+  document.body.innerHTML = `
+  <div class="container fade">
+    <h1>🌹</h1>
+    <h1>HEY SAMEKSHA…</h1>
+    <p>I LOVE YOU MORE THAN YOU CAN IMAGINE ❤️</p>
+    <h2>💖 FROM YOUR ABHAY 💖</h2>
+    <h1>💞 ABHAY ❤️ SAMEKSHA 💞</h1>
+  </div>`;
+
+  // BIG floating hearts
+  setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.top = "100%";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+  }, 150);
+}
+
+</script>
+
+</body>
+</html>
